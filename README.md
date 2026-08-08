@@ -269,3 +269,19 @@ phone." The simplest path:
 If any single piece breaks, the rest of the pipeline still works — see the
 fallback rules baked into each service (Pexels → placeholder image, Piper →
 eSpeak, etc).
+
+
+Suggested lightweight workflow:
+
+powershell
+# daily work
+git checkout dev
+git add .
+git commit -m "describe what changed"
+git push
+
+# when ready to release to prod
+git checkout main
+git merge dev
+git push
+git checkout dev
