@@ -1,0 +1,40 @@
+# --- Secrets ---
+.env
+backend/.env
+**/youtube_token.json
+*credentials*.json
+*token*.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- Database ---
+backend/data.db
+*.db
+*.sqlite3
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+frontend/.env.local
+npm-debug.log*
+
+# --- Generated media (never commit) ---
+data/assets/*
+data/audio/*
+data/videos/*
+!data/assets/.gitkeep
+!data/audio/.gitkeep
+!data/videos/.gitkeep
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
