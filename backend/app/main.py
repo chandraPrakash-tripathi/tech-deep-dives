@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import init_db
 from app.api import auth_routes, topics, videos, stats, youtube_routes
 from app.scheduler import start_scheduler
+from app.config import settings
 
 logging.basicConfig(level=logging.INFO)
 
@@ -13,7 +14,7 @@ app = FastAPI(title="60-Second Tech Deep-Dives API", version="0.1.0")
 # Dashboard runs on localhost:3000 in dev
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
